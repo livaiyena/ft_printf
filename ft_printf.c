@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kapaydin <kapaydin@student.42istanbul.c    +#+  +:+       +#+        */
+/*   By: kapaydin <kapaydin@student.42istanbul.com. +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 21:30:00 by kapaydin          #+#    #+#             */
-/*   Updated: 2026/03/20 13:19:46 by kapaydin         ###   ########.fr       */
+/*   Updated: 2026/03/30 18:16:19 by kapaydin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@ static int	ft_format(va_list args, const char format)
 	else if (format == 'd' || format == 'i')
 		print_length += ft_print_nbr(va_arg(args, int));
 	else if (format == 'p')
-		print_length += ft_print_ptr(va_arg(args, unsigned long long));
+		print_length += ft_print_ptr(va_arg(args, unsigned long));
 	else if (format == 'u')
 		print_length += ft_print_nbr(va_arg(args, unsigned int));
 	else if (format == 'x' || format == 'X')
-		print_length += ft_print_hex(va_arg(args, unsigned long long), format);
+		print_length += ft_print_hex(va_arg(args, unsigned int), format);
 	else if (format == '%')
 		print_length += ft_print_char('%');
 	return (print_length);
@@ -41,10 +41,16 @@ int	ft_printf(const char *str, ...)
 
 	print_length = 0;
 	va_start(args, str);
+	if (!str)
+		return (-1);
 	while (*str)
 	{
 		if (*str == '%')
+		{
+			if (!*(str + 1))
+				return (-1);
 			print_length += ft_format(args, *++str);
+		}
 		else
 			print_length += ft_print_char(*str);
 		if (*str)
