@@ -6,11 +6,17 @@
 /*   By: kapaydin <kapaydin@student.42istanbul.com. +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 21:30:00 by kapaydin          #+#    #+#             */
-/*   Updated: 2026/03/30 18:16:19 by kapaydin         ###   ########.fr       */
+/*   Updated: 2026/05/07 14:38:07 by kapaydin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+static int	is_valid(char c)
+{
+	return (c == 'c' || c == 's' || c == 'p' || c == 'd' || c == 'i'
+		|| c == 'u' || c == 'x' || c == 'X' || c == '%');
+}
 
 static int	ft_format(va_list args, const char format)
 {
@@ -47,9 +53,12 @@ int	ft_printf(const char *str, ...)
 	{
 		if (*str == '%')
 		{
-			if (!*(str + 1))
+			if (*(str + 1) == '\0')
 				return (-1);
-			print_length += ft_format(args, *++str);
+			if (is_valid(*(str + 1)))
+				print_length += ft_format(args, *++str);
+			else
+				print_length += ft_print_char(*str);
 		}
 		else
 			print_length += ft_print_char(*str);
